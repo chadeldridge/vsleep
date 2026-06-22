@@ -47,7 +47,7 @@ jobs:
     name: Extract crate metadata
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
       - name: Extract crate information
         id: metadata
         run: |
@@ -95,7 +95,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Git Checkout
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
       - name: Update Rust
         run: rustup update stable && rustup default stable
       - name: Add rustfmt
@@ -116,7 +116,7 @@ jobs:
     runs-on: ${{ matrix.os }}
     steps:
       - name: Git Checkout
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
       - name: Update Rust
         run: rustup update stable && rustup default stable
       - name: Add rustfmt
@@ -127,7 +127,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Git Checkout
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
       - name: Update Rust
         run: rustup update stable && rustup default stable
       - name: Check Cargo.lock
@@ -137,14 +137,14 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Git Checkout
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
       - name: Spell Check Repo
-        uses: crate-ci/typos@v1.47.0
+        uses: crate-ci/typos@v1.47.2
   msrv:
     runs-on: ubuntu-latest
     steps:
       - name: Git Checkout
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
       - name: Install Cargo Hack
         uses: taiki-e/install-action@cargo-hack
       - name: Check MSRV
@@ -156,7 +156,7 @@ jobs:
     continue-on-error: true
     steps:
       - name: Git Checkout
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
       - name: Install cargo-semver-checks
         uses: taiki-e/install-action@cargo-semver-checks
       - name: Check SemVer compliance
@@ -164,7 +164,7 @@ jobs:
   #stale-label:
   #  runs-on: ubuntu-latest
   #  steps:
-  #    - uses: actions/checkout@v6
+  #    - uses: actions/checkout@v7
   #    - run: rustup update stable && rustup default stable
   #    - run: cargo stale-label
   #lint-docs:
@@ -182,7 +182,7 @@ jobs:
       - name: Install Rust Toolchain
         uses: dtolnay/rust-toolchain@stable
       - name: Git Checkout
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
       - name: Run Unit Tests
         run: cargo test --locked --release
   audit:
@@ -194,7 +194,7 @@ jobs:
           - advisories
           - bans licenses sources
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
       - uses: EmbarkStudios/cargo-deny-action@v2
         # Prevent sudden announcement of a new advisory from failing ci:
         continue-on-error: ${{ matrix.checks == 'advisories' }}
@@ -262,7 +262,7 @@ jobs:
       BUILD_CMD: cargo
     steps:
       - name: Git Checkout
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
       - name: Install prerequisites
         shell: bash
         run: |
@@ -500,7 +500,7 @@ jobs:
     if: needs.metadata.outputs.is_release == 'true'
     steps:
       - name: Git Checkout
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
       - name: Install Rust toolchain
         uses: dtolnay/rust-toolchain@stable
       - name: Publish to crates.io
